@@ -4,12 +4,8 @@
 // @description  Добавляет пункты "Rutracker", "NNMClub", "MangaLib", "RanobeLib" и др. в список "На других сайтах" для поиска аниме|манги|ранобэ на торрентах/сайтах
 // @namespace    http://shikimori.me/
 // @version      1.6.1
-// @match        *://shikimori.org/*
-// @match        *://shikimori.one/*
-// @match        *://shikimori.me/*
-// @match        *://shiki.one/*
-// @match        *://shikimori.io/*
-// @icon         https://www.google.com/s2/favicons?domain=shikimori.me&sz=64
+// @include      /^https?:\/\/(shikimori\.[a-z]+|shiki\.one)\/.*$/
+// @icon         https://www.google.com/s2/favicons?domain=shikimori.io&sz=64
 // @license      MIT
 // @require      https://gist.githubusercontent.com/Chortowod/814b010c68fc97e5f900df47bf79059c/raw/chtw_settings.js
 // @copyright    2026, Chortowod
@@ -55,11 +51,11 @@ function newLinks() {
 
     let style_anime = `
 .b-external_link.official_site a:before { background-size: cover !important; }
-#linkRutracker.b-link:before { background: url(https://www.google.com/s2/favicons?domain_url=rutracker.org&sz=64) no-repeat; }
-#linkRutrackerRu.b-link:before { background: url(https://www.google.com/s2/favicons?domain_url=rutracker.org&sz=64) no-repeat; }
-#linkRutrackerOST.b-link:before { background: url(https://www.google.com/s2/favicons?domain_url=rutracker.org&sz=64) no-repeat; }
+#linkRutracker.b-link:before { background: url(https://www.google.com/s2/favicons?domain_url=https://rutracker.org&sz=32) no-repeat; }
+#linkRutrackerRu.b-link:before { background: url(https://www.google.com/s2/favicons?domain_url=https://rutracker.org&sz=32) no-repeat; }
+#linkRutrackerOST.b-link:before { background: url(https://www.google.com/s2/favicons?domain_url=https://rutracker.org&sz=32) no-repeat; }
 #linkFunSubs.b-link:before { background: url(https://www.google.com/s2/favicons?domain_url=fansubs.ru&sz=64) no-repeat; }
-#eraiRaws.b-link:before { background: url(https://www.google.com/s2/favicons?domain_url=erai-raws.info&sz=64) no-repeat; }
+#eraiRaws.b-link:before { background: url(https://favicon.yandex.net/favicon/v2/www.erai-raws.info?size=32) no-repeat; }
 #animeLib.b-link:before { background: url(https://www.google.com/s2/favicons?domain_url=anilib.me&sz=64) no-repeat; }
 #NNMLink.b-link:before { background: url(https://www.google.com/s2/favicons?domain_url=https://nnmclub.to&sz=64) no-repeat; }
 #smotretLink.b-link:before { background: url(https://www.google.com/s2/favicons?domain_url=smotret-anime.online&sz=64) no-repeat; }
@@ -86,10 +82,10 @@ function newLinks() {
 #linkRanobeRulate.b-link:before { background: url(https://www.google.com/s2/favicons?domain_url=tl.rulate.ru&sz=64) no-repeat; }
 
 #linkRutracker.b-link:before, #linkRanobeLib.b-link:before, #linkRanobeHub.b-link:before,
-#linkRanobeRulate3.b-link:before { ${bckgrSize} }
+#linkRanobeRulate.b-link:before { ${bckgrSize} }
 `;
 
-    let title = document.querySelector("meta[property='og:title']").getAttribute('content');
+    let title = document.querySelector("meta[itemprop='headline']").getAttribute('content');
     let titleRu = document.querySelector("meta[itemprop='alternativeHeadline']").getAttribute('content');
     let parent = document.querySelector(".subheadline.m8").parentElement;
     let clonedDiv = parent.childNodes[3].cloneNode(true);
@@ -167,7 +163,7 @@ function newLinks() {
                 dummy.select();
                 document.execCommand("copy");
                 document.body.removeChild(dummy);
-                window.open("http://www.fansubs.ru/search.php", "_black");
+                window.open("http://www.fansubs.ru/search.php", "_blank");
             };
             parent.insertBefore(funSubsLink, parent.childNodes[1]);
         }
